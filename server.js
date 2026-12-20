@@ -12,7 +12,7 @@ const authCtrl = require('./controllers/auth')
 const { MongoStore } = require("connect-mongo");
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
-
+const listingsCtrl = require('./controllers/listings')
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -52,10 +52,14 @@ app.post('/auth/sign-up', authCtrl.signUp)
 app.get('/auth/sign-in', authCtrl.showSignInForm)
 
 app.post('/auth/sign-in', authCtrl.signIn)
+
 app.delete('/auth/sign-out', authCtrl.signOut)
+
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
+app.get('/listings', listingsCtrl.index)
 
+app.get('/listings/new', listingsCtrl.showNewForm)
 
 
 app.get('/*splat', authCtrl.error)
