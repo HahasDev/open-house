@@ -2,13 +2,16 @@ const { render } = require('ejs');
 const User = require('../models/user')
 const bcrypt = require("bcrypt");
 
+const error = (req, res) => {
+    res.render('error.ejs', { message: '404 Page Not Found' })
+}
 
 const signOut = (req, res) => {
-        req.session.destroy(() => {
-            res.redirect("/");
-        });
+    req.session.destroy(() => {
+        res.redirect("/");
+    });
 
-    };
+};
 
 const showDashboard = (req, res) => {
     res.render('dashboard.ejs')
@@ -20,7 +23,7 @@ const signIn = async (req, res) => {
 
     const userInDatabase = await User.findOne({ username: req.body.username })
     if (!userInDatabase) {
-        return res.send("Login failed. Please try again.")
+        return res.render('error.ejs', { message: 'Login failed. Please try again.' })
     }
 
     const validPassword = bcrypt.compareSync(
@@ -28,7 +31,7 @@ const signIn = async (req, res) => {
         userInDatabase.password
     )
     if (!validPassword) {
-        return res.send("Login failed. Please try again.")
+        return res.render('error.ejs', { message: 'Login failed. Please try again.' })
     }
 
     req.session.user = {
@@ -60,11 +63,11 @@ const signUp = async (req, res) => {
     console.log(userInDatabase);
 
     if (userInDatabase) {
-        return res.send(`Username already taken.`);
+        return res.render('error.ejs', { message: 'Username already taken.' })
     }
 
     if (req.body.password !== req.body.confirmPassword) {
-        return res.send(`Password and Confirm Password must match`);
+        return res.render('error.ejs', { message: 'Passwords must match.' })
     }
 
     const hashedPassword = bcrypt.hashSync(req.body.password, 10);
@@ -110,4 +113,5 @@ module.exports = {
     signIn,
     signOut,
     showDashboard,
+    error,
 }
