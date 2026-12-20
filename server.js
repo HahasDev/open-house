@@ -44,9 +44,9 @@ app.use(passUserToView);
 
 app.get('/', authCtrl.home)
 
-app.get('/auth/signup', authCtrl.showSignUpForm)
+app.get('/auth/sign-up', authCtrl.showSignUpForm)
 
-app.post('/auth/signup', authCtrl.signUp)
+app.post('/auth/sign-up', authCtrl.signUp)
 
 
 app.get('/auth/sign-in', authCtrl.showSignInForm)
