@@ -64,6 +64,8 @@ app.get('/listings/new', listingsCtrl.showNewForm)
 
 app.post('/listings', listingsCtrl.create)
 
+app.get('/listings/:listingId', listingsCtrl.show)
+
 //splat
 app.get('/*splat', authCtrl.error)
 // ------------ SERVER LISTENING ------------- //

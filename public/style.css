@@ -153,3 +153,9 @@ nav button {
     font-size: 1.25rem;
     font-weight: bold;
 }
+
+.property-image {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 0.5rem;
+}

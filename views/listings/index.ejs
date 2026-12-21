@@ -14,6 +14,7 @@
                     <h2><%= listing.streetAddress %></h2>
                     <p><%= listing.city %> · <%= listing.size %> m²</p>
                     <p class="price">BHD <%= listing.price %></p>
+                    <a class="button" href="/listings/<%= listing._id %>">View Listing</a>
                 </article>
             <% }) %>
         </div>
