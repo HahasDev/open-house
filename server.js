@@ -57,11 +57,14 @@ app.delete('/auth/sign-out', authCtrl.signOut)
 
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
+//Listing Ctrl
 app.get('/listings', listingsCtrl.index)
 
 app.get('/listings/new', listingsCtrl.showNewForm)
 
+app.post('/listings', listingsCtrl.create)
 
+//splat
 app.get('/*splat', authCtrl.error)
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
