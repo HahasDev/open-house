@@ -66,6 +66,12 @@ app.post('/listings', listingsCtrl.create)
 
 app.get('/listings/:listingId', listingsCtrl.show)
 
+app.get('/listings/:listingId/edit', listingsCtrl.edit)
+
+app.put('/listings/:listingId', listingsCtrl.update)
+
+app.delete('/listings/:listingId', listingsCtrl.deleteListing)
+
 //splat
 app.get('/*splat', authCtrl.error)
 // ------------ SERVER LISTENING ------------- //
