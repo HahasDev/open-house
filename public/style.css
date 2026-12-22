@@ -159,3 +159,10 @@ nav button {
     max-width: 650px;
     border-radius: 0.5rem;
 }
+
+.badge {
+    background: var(--accent);
+    color: var(--text);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+}   

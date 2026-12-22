@@ -72,6 +72,11 @@ app.put('/listings/:listingId', isSignedIn, listingsCtrl.update)
 
 app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
 
+// Favorite routes
+app.post('/listings/:listingId/favorites', isSignedIn, listingsCtrl.favorite)
+app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
+
+
 //splat
 app.get('/*splat', authCtrl.error)
 // ------------ SERVER LISTENING ------------- //
