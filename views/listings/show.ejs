@@ -29,22 +29,61 @@
                         <% } %>
                             </form>
                 </div>
-                <p><%= listing.favoritedByUsers.length %> favorites</p>
+                <p>
+                    <%= listing.favoritedByUsers.length %> favorites
+                </p>
 
                 <% if (user) { %>
-                    <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
-                        <button type="submit">Remove from Favorites</button>
-                    </form>
+                    <% if (userHasFavorited) { %>
+                        <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
+                            <button type="submit">Remove from Favorites</button>
+                        </form>
+                        <% } else { %>
+                            <form action="/listings/<%= listing._id %>/favorites" method="POST">
+                                <button type="submit">Add to Favorites</button>
+                            </form>
+                            <% } %>
+                                <% } else { %>
+                                    <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
+                                    <% } %>
 
-                    <form action="/listings/<%= listing._id %>/favorites" method="POST">
 
-                        <button type="submit">Add to Favorites</button>
-                    </form>
-                    <% } else { %>
-                        <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
-                        <% } %>
+                                        <section class="questions">
+                                            <h2>Questions</h2>
+                                            <% if (listing.questions.length===0) { %>
+                                                <p>No questions yet.</p>
+                                                <% } %>
+                                                    <% listing.questions.forEach((question)=> { %>
+                                                        <article class="question">
+                                                            <p>
+                                                                <%= question.text %>
+                                                            </p>
+                                                            <% if (question.author) { %>
+                                                                <p>Asked by <%= question.author.username %>
+                                                                </p>
+                                                                <% } else { %>
+                                                                    <p>Asked by a former user</p>
+                                                                    <% } %>
+                                                        </article>
+                                                        <% }) %>
 
 
+                                                            <% if (user && listing.owner) { %>
+                                                                <form action="/listings/<%= listing._id %>/questions"
+                                                                    method="POST">
+                                                                    <label for="text">Ask a question</label>
+                                                                    <textarea id="text" name="text" rows="3"
+                                                                        required></textarea>
+                                                                    <button type="submit">Post Question</button>
+                                                                </form>
+                                                                <% } else if (!listing.owner) { %>
+                                                                    <p>This listing needs an owner before questions can
+                                                                        be posted.</p>
+                                                                    <% } else { %>
+                                                                        <p><a href="/auth/signin">Sign in</a> to ask a
+                                                                            question.</p>
+                                                                        <% } %>
+                                        </section>
 
 
             </main>

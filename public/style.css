@@ -166,3 +166,11 @@ nav button {
     padding: 0.25rem 0.5rem;
     border-radius: 0.5rem;
 }   
+
+.question {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}

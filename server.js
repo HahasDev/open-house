@@ -13,6 +13,7 @@ const { MongoStore } = require("connect-mongo");
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const listingsCtrl = require('./controllers/listings')
+const questionsCtrl = require('./controllers/questions')
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -76,6 +77,8 @@ app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
 app.post('/listings/:listingId/favorites', isSignedIn, listingsCtrl.favorite)
 app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
 
+//questions routes
+app.post('/listings/:listingId/questions', isSignedIn, questionsCtrl.create)
 
 //splat
 app.get('/*splat', authCtrl.error)
